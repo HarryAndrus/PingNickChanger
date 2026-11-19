@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "format": "{nick}",
+  "nicknames": {
+    "dr4nkalt1": "girlscout",
+    "dr4nkalt2": "boyscout",
+    "dr4nkalt3": "scoutmaster"
+  }
+}
