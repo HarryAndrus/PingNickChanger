@@ -64,6 +64,13 @@ The game log shows a `Ping mods found:` line with what was detected.
 
 Matching ignores capital letters and only matches whole names: `alt1` will not match inside `dr4nkalt1` or `alt12`.
 
+## Download
+
+Get the jar for your Minecraft version from the
+[latest release](https://github.com/HarryAndrus/PingNickChanger/releases/latest) (no GitHub account needed)
+and put it in your mods folder. On Lunar Client, add it in the Mods tab for that version.
+Every push to `main` rebuilds this release automatically.
+
 ## Building the jar (no setup needed)
 
 1. Create a new GitHub repository and upload this whole folder, including the `.github` folder.
