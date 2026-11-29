@@ -1,7 +1,7 @@
 package dev.teamnicks.mixin;
 
 import dev.teamnicks.NickReplacer;
-import net.minecraft.client.ComponentRenderUtils;
+import net.minecraft.client.gui.components.ComponentRenderUtils;
 import net.minecraft.network.chat.FormattedText;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

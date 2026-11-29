@@ -3,7 +3,7 @@ package dev.teamnicks;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModOrigin;
-import net.minecraft.client.ComponentRenderUtils;
+import net.minecraft.client.gui.components.ComponentRenderUtils;
 
 import java.net.URL;
 import java.nio.file.Path;
