@@ -31,6 +31,7 @@ public final class NickReplacer {
     private NickReplacer() {}
 
     static void rebuild() {
+        NickConfig.rebuildPingSources();
         Map<String, String> snapshot = NickConfig.snapshot();
         cache.clear();
         if (snapshot.isEmpty()) {
@@ -89,16 +90,38 @@ public final class NickReplacer {
         return RAW_MARKER.equals(style.getInsertion());
     }
 
-    /** Returns the same object when nothing needs changing, so untouched text costs almost nothing. */
+    /**
+     * Text about to be drawn or measured anywhere on screen. With pingsOnly on (the default), only text
+     * that a ping mod such as CosmicPings draws itself is swapped: nametags, holograms, the tab list and
+     * the scoreboard keep real names. Chat lines are handled by {@link #applyToChatMessage}.
+     * Returns the same object when nothing needs changing, so untouched text costs almost nothing.
+     */
     public static FormattedText apply(FormattedText text) {
-        if (text == null || !active()) return text;
+        if (text == null || !active() || !wouldChange(text)) return text;
+        if (NickConfig.pingsOnly() && PingSources.caller() != PingSources.Caller.PING_MOD) return text;
+        return rewrite(text);
+    }
 
-        Optional<Object> hit = text.visit((style, part) -> {
+    /**
+     * A whole chat message, just before the chat box wraps it into lines. Swapped only if it reads like
+     * a ping (contains a ping keyword) or was added to chat by the ping mod itself.
+     * The message object other mods see is not changed; only the lines shown in the chat box are.
+     */
+    public static FormattedText applyToChatMessage(FormattedText text) {
+        if (!NickConfig.pingsOnly()) return text; // apply() already handles every line
+        if (text == null || !active() || !wouldChange(text)) return text;
+        if (!PingSources.isPingMessage(text.getString()) && !PingSources.calledFromPingMod()) return text;
+        return rewrite(text);
+    }
+
+    private static boolean wouldChange(FormattedText text) {
+        return text.visit((style, part) -> {
             if (!isRaw(style) && !replace(part).equals(part)) return Optional.of(STOP);
             return Optional.empty();
-        }, Style.EMPTY);
-        if (hit.isEmpty()) return text;
+        }, Style.EMPTY).isPresent();
+    }
 
+    private static FormattedText rewrite(FormattedText text) {
         MutableComponent out = Component.empty();
         text.visit((style, part) -> {
             out.append(Component.literal(isRaw(style) ? part : replace(part)).setStyle(style));

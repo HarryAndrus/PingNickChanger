@@ -1,6 +1,9 @@
 {
   "enabled": true,
   "format": "{nick}",
+  "pingsOnly": true,
+  "pingMods": ["cosmicpings"],
+  "pingChatKeywords": ["ping"],
   "nicknames": {
     "dr4nkalt1": "girlscout",
     "dr4nkalt2": "boyscout",

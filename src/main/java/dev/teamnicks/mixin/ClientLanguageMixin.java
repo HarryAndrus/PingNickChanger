@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 /**
  * Every Component that gets drawn (chat lines, HUD text, nametags, tab list, scoreboard,
  * and other mods' overlays such as CosmicPings) is turned into glyphs through
- * ClientLanguage#getVisualOrder. Swapping names here only changes what you SEE; the
+ * ClientLanguage#getVisualOrder. NickReplacer only swaps here when a ping mod is the one
+ * drawing (unless pingsOnly is off). Swapping names here only changes what you SEE; the
  * underlying chat message, player list and anything other mods read stay untouched.
  */
 @Mixin(ClientLanguage.class)

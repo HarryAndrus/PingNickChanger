@@ -2,6 +2,8 @@ package dev.teamnicks;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.fabricmc.loader.api.FabricLoader;
@@ -10,7 +12,9 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -28,6 +32,14 @@ public final class NickConfig {
     private static boolean enabled = true;
     /** How the replacement is shown. {nick} and {name} are substituted. */
     private static String format = "{nick}";
+    /** Only swap names in pings (CosmicPings HUD + ping chat messages), not nametags/tab/scoreboard/holograms. */
+    private static boolean pingsOnly = true;
+    private static final List<String> DEFAULT_PING_MODS = List.of("cosmicpings");
+    private static final List<String> DEFAULT_PING_KEYWORDS = List.of("ping");
+    /** Mod ids or names whose own on-screen text counts as a ping. */
+    private static List<String> pingMods = DEFAULT_PING_MODS;
+    /** A chat message containing any of these words (ignoring case) counts as a ping message. */
+    private static List<String> pingChatKeywords = DEFAULT_PING_KEYWORDS;
 
     private static long lastModified = -1;
     private static long lastCheck = 0;
@@ -46,6 +58,9 @@ public final class NickConfig {
             JsonObject root = JsonParser.parseString(raw).getAsJsonObject();
             enabled = !root.has("enabled") || root.get("enabled").getAsBoolean();
             format = root.has("format") ? root.get("format").getAsString() : "{nick}";
+            pingsOnly = !root.has("pingsOnly") || root.get("pingsOnly").getAsBoolean();
+            pingMods = readList(root, "pingMods", DEFAULT_PING_MODS);
+            pingChatKeywords = readList(root, "pingChatKeywords", DEFAULT_PING_KEYWORDS);
             nicknames.clear();
             if (root.has("nicknames")) {
                 for (Map.Entry<String, com.google.gson.JsonElement> e : root.getAsJsonObject("nicknames").entrySet()) {
@@ -67,6 +82,9 @@ public final class NickConfig {
         JsonObject root = new JsonObject();
         root.addProperty("enabled", enabled);
         root.addProperty("format", format);
+        root.addProperty("pingsOnly", pingsOnly);
+        root.add("pingMods", toArray(pingMods));
+        root.add("pingChatKeywords", toArray(pingChatKeywords));
         JsonObject map = new JsonObject();
         nicknames.forEach(map::addProperty);
         root.add("nicknames", map);
@@ -111,5 +129,26 @@ public final class NickConfig {
     public static boolean isEnabled() { return enabled; }
     public static synchronized void setEnabled(boolean value) { enabled = value; save(); }
     public static String format() { return format; }
+    public static boolean pingsOnly() { return pingsOnly; }
+
+    static synchronized void rebuildPingSources() {
+        PingSources.rebuild(pingMods, pingChatKeywords);
+    }
+
+    private static List<String> readList(JsonObject root, String key, List<String> fallback) {
+        if (!root.has(key) || !root.get(key).isJsonArray()) return fallback;
+        List<String> out = new ArrayList<>();
+        for (JsonElement e : root.getAsJsonArray(key)) {
+            String s = e.getAsString().trim();
+            if (!s.isEmpty()) out.add(s);
+        }
+        return List.copyOf(out);
+    }
+
+    private static JsonArray toArray(List<String> values) {
+        JsonArray arr = new JsonArray();
+        values.forEach(arr::add);
+        return arr;
+    }
     public static Path file() { return FILE; }
 }

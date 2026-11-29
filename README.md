@@ -4,10 +4,13 @@ A client-side Fabric mod that shows your own nicknames in place of player names,
 If `dr4nkalt1` pings, you see **girlscout pinged**.
 
 It works with CosmicPings without touching it. Instead of editing that mod, it swaps names at the moment
-any text is drawn, so it covers:
+text is drawn. By default it **only changes pings**:
 
-- CosmicPings HUD labels and ping messages in chat
-- normal chat, nametags above heads, the tab list, and the scoreboard sidebar
+- text CosmicPings draws itself (the on-screen ping markers and labels)
+- chat messages that contain the word "ping" (for example `dr4nkalt1 pinged ...`), or that CosmicPings adds to chat
+
+Everything else keeps the real name: normal chat, nametags above heads, holograms, the tab list, and the scoreboard.
+Set `"pingsOnly": false` in the config to swap names everywhere instead.
 
 Nothing is sent to the server, and other mods still see the real names, so CosmicPings' own logic keeps working.
 Enemies never see your nicknames. They only see `dr4nkalt1`, `dr4nkalt2`, and so on.
@@ -30,6 +33,9 @@ Enemies never see your nicknames. They only see `dr4nkalt1`, `dr4nkalt2`, and so
 {
   "enabled": true,
   "format": "{nick}",
+  "pingsOnly": true,
+  "pingMods": ["cosmicpings"],
+  "pingChatKeywords": ["ping"],
   "nicknames": {
     "dr4nkalt1": "girlscout",
     "dr4nkalt2": "boyscout"
@@ -42,6 +48,11 @@ To give the whole team the same names, share this one file and have everyone dro
 
 `format` sets how a swapped name is shown. `{nick}` is the nickname and `{name}` is the real name.
 For example, `"{nick} ({name})"` shows `girlscout (dr4nkalt1)`, which is handy while you're setting things up.
+
+`pingsOnly` limits swapping to pings (default `true`). `pingMods` lists the mods whose on-screen text counts
+as a ping, matched by mod id or name. `pingChatKeywords` lists the words that mark a chat message as a ping,
+ignoring capital letters. If ping chat messages from your server use different wording, add a word that's
+always in them. The game log shows a `Ping mods found:` line, so you can check that CosmicPings was detected.
 
 Matching ignores capital letters and only matches whole names: `alt1` will not match inside `dr4nkalt1` or `alt12`.
 
@@ -68,4 +79,6 @@ The jar ends up in `build/libs/`.
   Normal rank-coloured names work fine.
 - On 1.20.4, text that a mod draws as a plain string, rather than as a chat component, is not swapped.
   On 1.21.6 and newer, all of it is swapped.
-- Wrapped chat lines are measured with the real name. A very long nickname can make a line run a few pixels wider.
+- With `pingsOnly` off, wrapped chat lines are measured with the real name. A very long nickname can make a line run a few pixels wider.
+- CosmicPings is closed source, so its text is recognised by which mod is drawing it. If the log says
+  `Ping mods found: none`, add CosmicPings' mod id (shown in your mods list) to `pingMods`.

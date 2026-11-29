@@ -3,7 +3,7 @@
   "id": "teamnicknames",
   "version": "${version}",
   "name": "Team Nicknames",
-  "description": "Client-side nicknames for players. Replaces player names with nicknames anywhere text is drawn on your screen: chat, pings (e.g. CosmicPings), nametags, tab list, scoreboard.",
+  "description": "Client-side nicknames for players in pings. Replaces player names with nicknames in CosmicPings markers and ping chat messages, on your screen only. Nametags, holograms, tab list and scoreboard keep real names (set pingsOnly to false to swap everywhere).",
   "authors": ["you"],
   "license": "MIT",
   "environment": "client",
