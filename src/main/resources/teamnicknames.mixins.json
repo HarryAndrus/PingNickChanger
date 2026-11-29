@@ -6,6 +6,7 @@
   "client": [
     "ClientLanguageMixin",
     "ComponentRenderUtilsMixin",
+    "StringDecomposerMixin",
     "StringSplitterMixin"
   ],
   "injectors": {

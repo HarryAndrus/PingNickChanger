@@ -32,12 +32,16 @@ public final class NickConfig {
     private static boolean enabled = true;
     /** How the replacement is shown. {nick} and {name} are substituted. */
     private static String format = "{nick}";
-    /** Only swap names in pings (CosmicPings HUD + ping chat messages), not nametags/tab/scoreboard/holograms. */
+    /** Only swap names in pings, not chat/nametags/tab/scoreboard/holograms. */
     private static boolean pingsOnly = true;
     private static final List<String> DEFAULT_PING_MODS = List.of("cosmicpings");
-    private static final List<String> DEFAULT_PING_KEYWORDS = List.of("ping");
-    /** Mod ids or names whose own on-screen text counts as a ping. */
+    /** The CosmicSky official modpack draws pings from this package (and its scoreboard from another). */
+    private static final List<String> DEFAULT_PING_CLASS_PREFIXES = List.of("com.example.mymod.modules.pings.");
+    private static final List<String> DEFAULT_PING_KEYWORDS = List.of();
+    /** Exact mod ids whose whole mod's on-screen text counts as a ping. */
     private static List<String> pingMods = DEFAULT_PING_MODS;
+    /** Class-name prefixes whose on-screen text counts as a ping. */
+    private static List<String> pingClassPrefixes = DEFAULT_PING_CLASS_PREFIXES;
     /** A chat message containing any of these words (ignoring case) counts as a ping message. */
     private static List<String> pingChatKeywords = DEFAULT_PING_KEYWORDS;
 
@@ -60,6 +64,7 @@ public final class NickConfig {
             format = root.has("format") ? root.get("format").getAsString() : "{nick}";
             pingsOnly = !root.has("pingsOnly") || root.get("pingsOnly").getAsBoolean();
             pingMods = readList(root, "pingMods", DEFAULT_PING_MODS);
+            pingClassPrefixes = readList(root, "pingClassPrefixes", DEFAULT_PING_CLASS_PREFIXES);
             pingChatKeywords = readList(root, "pingChatKeywords", DEFAULT_PING_KEYWORDS);
             nicknames.clear();
             if (root.has("nicknames")) {
@@ -84,6 +89,7 @@ public final class NickConfig {
         root.addProperty("format", format);
         root.addProperty("pingsOnly", pingsOnly);
         root.add("pingMods", toArray(pingMods));
+        root.add("pingClassPrefixes", toArray(pingClassPrefixes));
         root.add("pingChatKeywords", toArray(pingChatKeywords));
         JsonObject map = new JsonObject();
         nicknames.forEach(map::addProperty);
@@ -132,7 +138,7 @@ public final class NickConfig {
     public static boolean pingsOnly() { return pingsOnly; }
 
     static synchronized void rebuildPingSources() {
-        PingSources.rebuild(pingMods, pingChatKeywords);
+        PingSources.rebuild(pingMods, pingClassPrefixes, pingChatKeywords);
     }
 
     private static List<String> readList(JsonObject root, String key, List<String> fallback) {

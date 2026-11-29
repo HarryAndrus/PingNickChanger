@@ -3,13 +3,14 @@
 A client-side Fabric mod that shows your own nicknames in place of player names, on your screen only.
 If `dr4nkalt1` pings, you see **girlscout pinged**.
 
-It works with CosmicPings without touching it. Instead of editing that mod, it swaps names at the moment
-text is drawn. By default it **only changes pings**:
+It works with the CosmicSky official modpack's pings and with CosmicPings, without touching either mod.
+It swaps names at the moment text is drawn, and by default it **only changes pings**:
 
-- text CosmicPings draws itself (the on-screen ping markers and labels)
-- chat messages that contain the word "ping" (for example `dr4nkalt1 pinged ...`), or that CosmicPings adds to chat
+- the name label above a ping beam, drawn by the CosmicSky modpack (`com.example.mymod.modules.pings`)
+- text CosmicPings draws itself, if you use that mod instead
 
-Everything else keeps the real name: normal chat, nametags above heads, holograms, the tab list, and the scoreboard.
+Everything else keeps the real name: chat, nametags above heads, holograms, the tab list, and the scoreboard
+(including the CosmicSky modpack's own scoreboard).
 Set `"pingsOnly": false` in the config to swap names everywhere instead.
 
 Nothing is sent to the server, and other mods still see the real names, so CosmicPings' own logic keeps working.
@@ -35,7 +36,8 @@ Enemies never see your nicknames. They only see `dr4nkalt1`, `dr4nkalt2`, and so
   "format": "{nick}",
   "pingsOnly": true,
   "pingMods": ["cosmicpings"],
-  "pingChatKeywords": ["ping"],
+  "pingClassPrefixes": ["com.example.mymod.modules.pings."],
+  "pingChatKeywords": [],
   "nicknames": {
     "dr4nkalt1": "girlscout",
     "dr4nkalt2": "boyscout"
@@ -49,10 +51,12 @@ To give the whole team the same names, share this one file and have everyone dro
 `format` sets how a swapped name is shown. `{nick}` is the nickname and `{name}` is the real name.
 For example, `"{nick} ({name})"` shows `girlscout (dr4nkalt1)`, which is handy while you're setting things up.
 
-`pingsOnly` limits swapping to pings (default `true`). `pingMods` lists the mods whose on-screen text counts
-as a ping, matched by mod id or name. `pingChatKeywords` lists the words that mark a chat message as a ping,
-ignoring capital letters. If ping chat messages from your server use different wording, add a word that's
-always in them. The game log shows a `Ping mods found:` line, so you can check that CosmicPings was detected.
+`pingsOnly` limits swapping to pings (default `true`).
+`pingClassPrefixes` lists the code packages that draw pings; the default covers the CosmicSky modpack's pings module.
+`pingMods` lists exact mod ids whose whole mod counts as a ping mod (default `cosmicpings`). Don't put
+`cosmic-official-modpack` here: that mod also draws the scoreboard.
+`pingChatKeywords` (empty by default) lists words that make a chat message count as a ping, ignoring capital letters.
+The game log shows a `Ping mods found:` line with what was detected.
 
 Matching ignores capital letters and only matches whole names: `alt1` will not match inside `dr4nkalt1` or `alt12`.
 
