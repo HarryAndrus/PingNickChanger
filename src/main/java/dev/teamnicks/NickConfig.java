@@ -29,6 +29,25 @@ public final class NickConfig {
 
     /** real name (as typed) -> nickname */
     private static final Map<String, String> nicknames = new LinkedHashMap<>();
+
+    /** The team's nicknames, written to the config file the first time the mod runs. */
+    private static final Map<String, String> DEFAULT_NICKNAMES = new LinkedHashMap<>();
+    static {
+        DEFAULT_NICKNAMES.put("girlscout", "girlscout");
+        DEFAULT_NICKNAMES.put("girlscoutalt", "Virm");
+        DEFAULT_NICKNAMES.put("girlscoutalt1", "SofusJørgensen");
+        DEFAULT_NICKNAMES.put("girlscoutalt2", "PayPalDeals");
+        DEFAULT_NICKNAMES.put("girlscoutalt3", "Destined2Win");
+        DEFAULT_NICKNAMES.put("girlscoutalt4", "4ktGabe");
+        DEFAULT_NICKNAMES.put("girlscoutalt5", "Guma396");
+        DEFAULT_NICKNAMES.put("girlscoutalt6", "VerifiedUsr");
+        DEFAULT_NICKNAMES.put("girlscoutalt7", "LightGreyPanda");
+        DEFAULT_NICKNAMES.put("girlscoutalt8", "G0Getter");
+        DEFAULT_NICKNAMES.put("girlscoutalt9", "Dr4nk");
+        DEFAULT_NICKNAMES.put("girlscoutalt10", "PottingUp");
+        DEFAULT_NICKNAMES.put("girlscoutalt12", "PhaseRush");
+        DEFAULT_NICKNAMES.put("chokeslammer", "Malen");
+    }
     private static boolean enabled = true;
     /** How the replacement is shown. {nick} and {name} are substituted. */
     private static String format = "{nick}";
@@ -53,9 +72,11 @@ public final class NickConfig {
     public static synchronized void load() {
         try {
             if (!Files.exists(FILE)) {
+                // First run: write the team's built-in nickname list so it works straight away.
                 nicknames.clear();
-                nicknames.put("dr4nkalt1", "girlscout");
+                nicknames.putAll(DEFAULT_NICKNAMES);
                 save();
+                TeamNicknames.LOGGER.info("[TeamNicknames] Created {} with {} default nickname(s)", FILE, nicknames.size());
                 return;
             }
             String raw = Files.readString(FILE, StandardCharsets.UTF_8);

@@ -18,6 +18,10 @@ Enemies never see your nicknames. They only see `dr4nkalt1`, `dr4nkalt2`, and so
 
 ## Setting nicknames
 
+The team's nicknames are built in. The first time the mod runs, it creates `config/teamnicknames.json`
+with the full list (the same as `teamnicknames.example.json`), so a fresh install works with no setup.
+If you already have that file, it is kept as it is. Delete it and restart to get the built-in list.
+
 **In game** (this needs Fabric API installed. It is a client command and is never sent to the server):
 
 ```

@@ -6,8 +6,19 @@
   "pingClassPrefixes": ["com.example.mymod.modules.pings."],
   "pingChatKeywords": [],
   "nicknames": {
-    "dr4nkalt1": "girlscout",
-    "dr4nkalt2": "boyscout",
-    "dr4nkalt3": "scoutmaster"
+    "girlscout": "girlscout",
+    "girlscoutalt": "Virm",
+    "girlscoutalt1": "SofusJørgensen",
+    "girlscoutalt2": "PayPalDeals",
+    "girlscoutalt3": "Destined2Win",
+    "girlscoutalt4": "4ktGabe",
+    "girlscoutalt5": "Guma396",
+    "girlscoutalt6": "VerifiedUsr",
+    "girlscoutalt7": "LightGreyPanda",
+    "girlscoutalt8": "G0Getter",
+    "girlscoutalt9": "Dr4nk",
+    "girlscoutalt10": "PottingUp",
+    "girlscoutalt12": "PhaseRush",
+    "chokeslammer": "Malen"
   }
 }
