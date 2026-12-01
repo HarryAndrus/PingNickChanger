@@ -64,9 +64,6 @@ public final class NickConfig {
     /** A chat message containing any of these words (ignoring case) counts as a ping message. */
     private static List<String> pingChatKeywords = DEFAULT_PING_KEYWORDS;
 
-    /** real name -> beam colour as written ("light_blue", "#55AAFF") */
-    private static final Map<String, String> pingColors = new LinkedHashMap<>();
-
     private static long lastModified = -1;
     private static long lastCheck = 0;
 
@@ -98,21 +95,8 @@ public final class NickConfig {
                     if (!name.isEmpty() && !nick.isEmpty()) nicknames.put(name, nick);
                 }
             }
-            pingColors.clear();
-            if (root.has("pingColors") && root.get("pingColors").isJsonObject()) {
-                for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("pingColors").entrySet()) {
-                    String name = e.getKey().trim();
-                    String color = e.getValue().getAsString().trim();
-                    if (name.isEmpty() || color.isEmpty()) continue;
-                    if (PingColors.parse(color) == null) {
-                        TeamNicknames.LOGGER.warn("[TeamNicknames] Unknown ping colour '{}' for {}", color, name);
-                        continue;
-                    }
-                    pingColors.put(name, color);
-                }
-            }
             lastModified = Files.getLastModifiedTime(FILE).toMillis();
-            TeamNicknames.LOGGER.info("[TeamNicknames] Loaded {} nickname(s), {} ping colour(s)", nicknames.size(), pingColors.size());
+            TeamNicknames.LOGGER.info("[TeamNicknames] Loaded {} nickname(s)", nicknames.size());
         } catch (Exception e) {
             TeamNicknames.LOGGER.error("[TeamNicknames] Could not read {} - keeping previous nicknames", FILE, e);
             try { lastModified = Files.getLastModifiedTime(FILE).toMillis(); } catch (IOException ignored) {}
@@ -131,9 +115,6 @@ public final class NickConfig {
         JsonObject map = new JsonObject();
         nicknames.forEach(map::addProperty);
         root.add("nicknames", map);
-        JsonObject colors = new JsonObject();
-        pingColors.forEach(colors::addProperty);
-        root.add("pingColors", colors);
         try {
             Files.createDirectories(FILE.getParent());
             Files.writeString(FILE, GSON.toJson(root), StandardCharsets.UTF_8);
@@ -176,12 +157,6 @@ public final class NickConfig {
     public static synchronized void setEnabled(boolean value) { enabled = value; save(); }
     public static String format() { return format; }
     public static boolean pingsOnly() { return pingsOnly; }
-
-    static synchronized void rebuildPingColors() {
-        Map<String, Integer> parsed = new LinkedHashMap<>();
-        pingColors.forEach((name, color) -> parsed.put(name, PingColors.parse(color)));
-        PingColors.set(parsed);
-    }
 
     static synchronized void rebuildPingSources() {
         PingSources.rebuild(pingMods, pingClassPrefixes, pingChatKeywords);

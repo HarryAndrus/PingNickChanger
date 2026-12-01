@@ -30,7 +30,6 @@ public final class NickReplacer {
 
     static void rebuild() {
         NickConfig.rebuildPingSources();
-        NickConfig.rebuildPingColors();
         Map<String, String> snapshot = NickConfig.snapshot();
         cache.clear();
         if (snapshot.isEmpty()) {

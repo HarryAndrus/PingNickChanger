@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
- * Colours each ping's beam and ground box by who sent it (config "pingColors").
+ * Colours each ping's beam and ground box by who sent it (built-in list in PingColors).
  *
  * The CosmicSky modpack reads one colour from its config and draws every ping with it. For each ping it
  * calls Ping.world() first, then drawBeam and drawMarker with that colour as r, g, b floats. We note the

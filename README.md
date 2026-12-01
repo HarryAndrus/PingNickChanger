@@ -64,19 +64,13 @@ The game log shows a `Ping mods found:` line with what was detected.
 
 ### Ping colours
 
-`pingColors` gives each player's ping beam and ground box its own colour (CosmicSky modpack pings only).
-Use the real name, then a colour name (`light_blue`, `aqua`, `green`, `yellow`, `gold`, `orange`, `pink`,
-`purple`, `blue`, `red`, `white`, ...) or a hex code like `#55AAFF`:
+Some players' ping beams and ground boxes have their own colour (CosmicSky modpack pings only).
+These are built into the mod and can't be changed in the config:
 
-```json
-"pingColors": {
-  "girlscoutalt4": "light_blue",
-  "chokeslammer": "#55FF55"
-}
-```
+- `girlscoutalt3`: yellow
+- `girlscoutalt4`: light blue
 
-Players not listed keep the modpack's colour. To colour the name label too, start the nickname with a
-colour code, for example `"girlscoutalt4": "§b4ktGabe"`.
+Everyone else keeps the modpack's colour. The name text above the beam is not recoloured.
 
 Matching ignores capital letters and only matches whole names: `alt1` will not match inside `dr4nkalt1` or `alt12`.
 
