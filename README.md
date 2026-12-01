@@ -62,6 +62,22 @@ For example, `"{nick} ({name})"` shows `girlscout (dr4nkalt1)`, which is handy w
 `pingChatKeywords` (empty by default) lists words that make a chat message count as a ping, ignoring capital letters.
 The game log shows a `Ping mods found:` line with what was detected.
 
+### Ping colours
+
+`pingColors` gives each player's ping beam and ground box its own colour (CosmicSky modpack pings only).
+Use the real name, then a colour name (`light_blue`, `aqua`, `green`, `yellow`, `gold`, `orange`, `pink`,
+`purple`, `blue`, `red`, `white`, ...) or a hex code like `#55AAFF`:
+
+```json
+"pingColors": {
+  "girlscoutalt4": "light_blue",
+  "chokeslammer": "#55FF55"
+}
+```
+
+Players not listed keep the modpack's colour. To colour the name label too, start the nickname with a
+colour code, for example `"girlscoutalt4": "§b4ktGabe"`.
+
 Matching ignores capital letters and only matches whole names: `alt1` will not match inside `dr4nkalt1` or `alt12`.
 
 ## Download

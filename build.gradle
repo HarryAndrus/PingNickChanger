@@ -43,3 +43,12 @@ java {
     sourceCompatibility = JavaVersion.toVersion(javaVersion)
     targetCompatibility = JavaVersion.toVersion(javaVersion)
 }
+
+// Compile-time stand-ins for classes from the CosmicSky modpack (see src/stubs). They are only on the
+// compile classpath and never end up in the jar; the modpack's real classes are used at runtime.
+sourceSets {
+    stubs
+}
+dependencies {
+    compileOnly sourceSets.stubs.output
+}
