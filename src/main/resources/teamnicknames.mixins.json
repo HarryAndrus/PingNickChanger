@@ -7,6 +7,7 @@
     "ClientLanguageMixin",
     "ComponentRenderUtilsMixin",
     "PingBeamRendererMixin",
+    "PingStoreMixin",
     "StringDecomposerMixin",
     "StringSplitterMixin"
   ],

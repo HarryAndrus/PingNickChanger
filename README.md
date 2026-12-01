@@ -72,6 +72,8 @@ These are built into the mod and can't be changed in the config:
 
 Everyone else keeps the modpack's colour. The name text above the beam is not recoloured.
 
+Pings also disappear after **15 seconds** instead of the modpack's usual 2 minutes (built in, not configurable).
+
 Matching ignores capital letters and only matches whole names: `alt1` will not match inside `dr4nkalt1` or `alt12`.
 
 ## Download
